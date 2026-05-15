@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevInspo — Hackathon Project Explorer</title>
+    <meta
+      name="description"
+      content="Browse and sort Devpost hackathon projects by likes, comments, winners, tags and more."
+    />
+    <meta name="author" content="DevInspo" />
+    <meta property="og:title" content="DevInspo — Hackathon Project Explorer" />
+    <meta
+      property="og:description"
+      content="Browse and sort Devpost hackathon projects by likes, comments, winners, tags and more."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@devinspo" />
+    <link rel="icon" href="%BASE_URL%favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%BASE_URL%favicon.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      (function () {
+        var l = window.location;
+        if (!l.search || l.search.length < 2) return;
+        var params = new URLSearchParams(l.search);
+        var p = params.get("p");
+        if (p === null) return;
+        var q = params.get("q");
+        var parts = l.pathname.split("/").filter(Boolean);
+        var base = "/" + (parts.length > 0 ? parts[0] + "/" : "");
+        var newPath = base + p + (q ? "?" + q : "") + l.hash;
+        window.history.replaceState(null, "", newPath);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

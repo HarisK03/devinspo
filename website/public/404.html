@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevInspo — Hackathon Project Explorer</title>
+  </head>
+  <body>
+    <script>
+      (function () {
+        var l = window.location;
+        var segmentCount = 1;
+        var parts = l.pathname.split("/").filter(Boolean);
+        var base = "/" + parts.slice(0, segmentCount).join("/") + "/";
+        var path = parts.slice(segmentCount).join("/");
+        var search = l.search ? l.search.slice(1) : "";
+        var newUrl =
+          base +
+          "?p=" +
+          encodeURIComponent(path) +
+          "&q=" +
+          encodeURIComponent(search) +
+          l.hash;
+        l.replace(newUrl);
+      })();
+    </script>
+  </body>
+</html>

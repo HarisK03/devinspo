@@ -1,0 +1,15 @@
+{
+	"name": "devpost-scraper",
+	"version": "0.1.0",
+	"type": "module",
+	"scripts": {
+		"scrape": "node scripts/scrape.js",
+		"refetch-missing-projects": "node scripts/refetch-missing-projects.js"
+	},
+	"dependencies": {
+		"cheerio": "^1.0.0-rc.12",
+		"pg": "^8.13.1",
+		"pocketbase": "^0.26.8",
+		"puppeteer": "^21.0.0"
+	}
+}
